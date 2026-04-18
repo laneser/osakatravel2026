@@ -1,6 +1,6 @@
 # 測試
 
-兩層測試：
+三層測試，由快到慢：
 
 ## 1. 資料層（`data.test.mjs`）
 
@@ -11,7 +11,15 @@ nvm use              # 讀 .nvmrc，切到 Node 20
 npm run test:data    # or: node --test tests/data.test.mjs
 ```
 
-## 2. E2E 層（`e2e/*.spec.js`）
+## 2. 渲染層（`render.test.mjs`）
+
+jsdom + Node 內建 runner。在 Node 裡真的跑 `app.js` 的 DOM 渲染，抓 runtime bug（`Object.entries(null)`、`undefined.xxx` 這類）。無需瀏覽器也能跑，秒級完成。
+
+```bash
+npm run test:render
+```
+
+## 3. E2E 層（`e2e/*.spec.js`）
 
 Playwright + headless Chromium，跑 desktop 與 Pixel 7 兩個 viewport。驗證 tab 切換、搜尋過濾、Maps 連結、渲染數量等。
 

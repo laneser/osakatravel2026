@@ -6,8 +6,9 @@
   "description": "2026/6 關西美食旅行規劃與互動式網站",
   "scripts": {
     "preview": "python3 -m http.server 8000 --directory src",
-    "test": "npm run test:data && npm run test:e2e",
+    "test": "npm run test:data && npm run test:render && npm run test:e2e",
     "test:data": "node --test tests/data.test.mjs",
+    "test:render": "node --test --test-force-exit tests/render.test.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed"
@@ -16,6 +17,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.0"
+    "@playwright/test": "^1.48.0",
+    "jsdom": "^29.0.2"
   }
 }
