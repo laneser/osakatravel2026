@@ -89,7 +89,7 @@ const DAYS = [
       { type: "午餐", title: "壽司 omakase 或鰻魚飯", note: "午間 omakase 約 ¥5,000–12,000；鰻魚飯六月當季", star: 2 },
       { type: "晚餐", title: "串炸名店或壽喜燒", note: "新世界串炸為庶民代表；老舖壽喜燒 ¥5,000–10,000/人", star: 1 },
     ],
-    categories: ["sushi", "unagi", "kushikatsu", "sukiyaki"],
+    categories: ["sushi", "unagi", "kushikatsu", "sukiyaki", "omurice"],
   },
   {
     day: 4,
@@ -131,7 +131,7 @@ const DAYS = [
       { type: "午餐", title: "大阪燒（お好み焼き）", note: "推薦鐵板前的老店。梅田「きじ」為名店" },
       { type: "晚餐", title: "和牛燒肉", note: "大阪燒肉 CP 值極高，此行最後一頓大餐！約 ¥8,000–15,000/人", star: 2 },
     ],
-    categories: ["okonomiyaki", "yakiniku"],
+    categories: ["okonomiyaki", "yakiniku", "omurice"],
   },
   {
     day: 6,
@@ -173,6 +173,7 @@ const CATEGORIES = {
   yoshoku:    { label: "洋食",   icon: "🍛" },
   okonomiyaki:{ label: "大阪燒", icon: "🥞" },
   yakiniku:   { label: "和牛燒肉", icon: "🔥" },
+  omurice:    { label: "蛋包飯", icon: "🍳" },
   brunch:     { label: "早午餐", icon: "☕" },
 };
 
@@ -332,6 +333,13 @@ const RESTAURANTS = [
     address: "難波地區", price: "柏 ¥12,000／プレミアム ¥16,000（税別）",
     note: "純關西風壽喜燒專門店，另提供涮涮鍋。柏コース為黑毛和牛，プレミアム 為最高級神戶牛。",
     reservation: "2 人需電話預約，多人可線上預約" },
+
+  // === 蛋包飯 ===
+  { id: "hokkyokusei", name: "北極星 心齋橋本店", category: "omurice", city: "大阪", area: "西心齋橋", days: [3, 5],
+    address: "大阪市中央区西心斎橋 2-7-27", price: "¥1,000–2,000",
+    highlight: "1922 創業・蛋包飯發祥店・米其林必比登",
+    note: "大正時代中国料理店「パンヤ」發明蛋包飯的店。招牌為雞肉蛋包飯搭配特製番茄醬（熬煮多日的トマトソース）。和式老屋、塌塌米包廂氛圍極佳。離飯店步行約 2–3 分鐘。不接受電話預約，現場候位。",
+    hours: "11:30–22:00（L.O.21:30）" },
 
   // === 神戶牛鐵板燒 ===
   { id: "kawamura", name: "ビフテキのカワムラ 三宮本店", category: "kobe", city: "神戶", area: "三宮", days: [4],
