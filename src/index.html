@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#c8102e" />
+  <meta name="description" content="2026/6 關西優雅美食之旅・六天五夜大阪神戶行程與美食指南" />
+  <title>關西優雅美食之旅 ｜ 2026.06.23–28</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍣%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-emoji">🍣</span>
+      <div class="brand-text">
+        <div class="brand-title">關西優雅美食之旅</div>
+        <div class="brand-sub">2026.06.23 – 06.28 ｜ 4 位大人</div>
+      </div>
+    </div>
+    <div id="countdown" class="countdown"></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="overview">總覽</button>
+    <button class="tab" data-tab="itinerary">行程</button>
+    <button class="tab" data-tab="food">美食</button>
+    <button class="tab" data-tab="transport">交通</button>
+    <button class="tab" data-tab="tips">實用</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- 總覽 -->
+  <section class="view active" id="view-overview">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="hero-eyebrow">六天五夜</div>
+        <h1 class="hero-title">大阪 × 神戶</h1>
+        <p class="hero-desc">不趕行程，每天 1–2 個重點餐。以大阪帝國飯店（西心齋橋）為據點，以美食為主軸的優雅之旅。</p>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon">🏨</span>
+          <h2 class="card-title">住宿</h2>
+        </div>
+        <div id="hotel-info"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon">✈️</span>
+          <h2 class="card-title">航班</h2>
+        </div>
+        <div id="flight-info"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">📅</span>
+        <h2 class="card-title">行程總覽</h2>
+      </div>
+      <div id="summary-days" class="summary-days"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">💴</span>
+        <h2 class="card-title">預算</h2>
+      </div>
+      <div id="budget-info"></div>
+    </div>
+  </section>
+
+  <!-- 行程 -->
+  <section class="view" id="view-itinerary">
+    <div class="day-nav" id="day-nav"></div>
+    <div id="day-cards"></div>
+  </section>
+
+  <!-- 美食 -->
+  <section class="view" id="view-food">
+    <div class="search-bar">
+      <input type="search" id="food-search" placeholder="搜尋餐廳、地區、類別⋯" autocomplete="off" />
+      <button class="btn-clear" id="search-clear" aria-label="清除">✕</button>
+    </div>
+    <div class="filter-row">
+      <div class="filter-group" id="filter-day">
+        <span class="filter-label">日期</span>
+        <button class="chip active" data-filter-day="all">全部</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-group" id="filter-cat">
+        <span class="filter-label">類別</span>
+        <button class="chip active" data-filter-cat="all">全部</button>
+      </div>
+    </div>
+    <div class="food-result-count" id="food-count"></div>
+    <div id="food-list" class="food-list"></div>
+  </section>
+
+  <!-- 交通 -->
+  <section class="view" id="view-transport">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🛫</span>
+        <h2 class="card-title">關西機場 ↔ 難波</h2>
+      </div>
+      <div id="kix-namba"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🚇</span>
+        <h2 class="card-title">大阪地鐵重要路線</h2>
+      </div>
+      <div id="metro-lines"></div>
+      <p class="muted small" id="metro-fare"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🚄</span>
+        <h2 class="card-title">大阪 → 神戶</h2>
+      </div>
+      <div id="osaka-kobe"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🦌</span>
+        <h2 class="card-title">大阪 → 奈良</h2>
+      </div>
+      <div id="osaka-nara"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">💳</span>
+        <h2 class="card-title">ICOCA 卡</h2>
+      </div>
+      <div id="icoca-info"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🎫</span>
+        <h2 class="card-title">票券策略</h2>
+      </div>
+      <div id="passes-info"></div>
+    </div>
+  </section>
+
+  <!-- 實用 -->
+  <section class="view" id="view-tips">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">☔</span>
+        <h2 class="card-title">六月下旬天氣</h2>
+      </div>
+      <div id="weather-info"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🎒</span>
+        <h2 class="card-title">必備物品</h2>
+      </div>
+      <ul id="packing-list" class="checklist"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">⚠️</span>
+        <h2 class="card-title">行前提醒</h2>
+      </div>
+      <div id="reminders-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🏛️</span>
+        <h2 class="card-title">景點資訊</h2>
+      </div>
+      <div id="sights-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🌂</span>
+        <h2 class="card-title">雨天替代方案</h2>
+      </div>
+      <ul id="rainy-list" class="checklist"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🥐</span>
+        <h2 class="card-title">每日早餐攻略</h2>
+      </div>
+      <div id="breakfast-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>✨ 有任何變動請更新 <code>docs/plan.md</code> 或 <code>docs/data.md</code>，重新載入網頁即可</p>
+  <p class="muted small">© 2026 Osaka Travel ｜ 點擊任何地點可直接開啟 Google Maps</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
