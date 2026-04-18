@@ -2,21 +2,24 @@
 
 2026/6/23–6/28 六天五夜大阪＋神戶美食旅行規劃與互動式網站。專為旅行中用手機瀏覽設計。
 
-👉 **線上瀏覽**：啟用 GitHub Pages 後訪問 `https://<your-username>.github.io/OsakaTravel2026/`
+👉 **線上瀏覽**：https://laneser.github.io/osakatravel2026/
 
 ## 📁 專案結構
 
 ```
 OsakaTravel2026/
-├── docs/                    # 原始規劃文件
-│   ├── plan.md              # 六天行程主計畫
-│   └── data.md              # 詳細餐廳／交通／景點資料
 ├── src/                     # 網站原始碼（GitHub Pages deploy 目標）
 │   ├── index.html           # 主頁面（SPA）
 │   ├── styles.css           # 樣式
 │   ├── app.js               # 渲染 / 搜尋 / 篩選邏輯
-│   ├── data.js              # 資料檔（從 docs 抽出結構化）
+│   ├── data.js              # ⭐ 資料 SSOT（行程／餐廳／景點／交通）
 │   └── .nojekyll            # 告訴 Pages 不要用 Jekyll 處理
+├── docs/
+│   ├── README.md            # 說明 docs 只是歷史參考
+│   └── references/          # 規劃初期的原始研究（已凍結，不再更新）
+│       ├── plan.md
+│       └── data.md
+├── tests/                   # 三層測試（data / render / e2e）
 ├── .github/workflows/
 │   └── deploy.yml           # 推到 main 自動部署 Pages
 ├── CLAUDE.md                # 給 Claude Code 的專案守則
@@ -70,13 +73,19 @@ npx serve .
 
 ## 📝 如何修改
 
-- **改行程**：直接編輯 `docs/plan.md`
-- **改餐廳／交通／景點細節**：`docs/data.md`
-- **改網站上的資料**：編輯 `src/data.js`（一個檔案，裡面有 `TRIP` / `DAYS` / `RESTAURANTS` / `TRANSPORT` / `TIPS` / `SIGHTS` 各個物件）
+**資料 SSOT 是 `src/data.js`**。行程、餐廳、景點、交通全部在那裡：
+
+- **改行程、加減餐廳、改景點**：`src/data.js`（裡面有 `TRIP` / `DAYS` / `RESTAURANTS` / `TRANSPORT` / `TIPS` / `SIGHTS` 各個物件）
 - **改版面**：`src/styles.css`
 - **改邏輯**：`src/app.js`
 
-資料變動後重新載入網頁就會生效，不用 build。
+資料變動後重新載入網頁就會生效，不用 build。改完記得：
+
+```bash
+npm run test:data && npm run test:render
+```
+
+> 💡 `docs/references/` 是當初規劃的原始研究資料，已凍結、不再更新。不要改那邊。
 
 ## 🎨 設計說明
 

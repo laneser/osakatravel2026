@@ -4,14 +4,14 @@
 
 ## 核心文件與單一事實來源（SSOT）
 
-- `docs/plan.md` — 旅行主計畫（時程、美食主題、預算、提醒）
-- `docs/data.md` — 詳細餐廳／交通／景點參考資料
-- `src/data.js` — 網站使用的結構化資料（從上面兩份 md 抽出）
+- **`src/data.js` 是唯一 SSOT**。所有行程／餐廳／景點／交通資料的修改都從這裡進。
+- `docs/references/*.md` 是規劃初期的原始研究資料，**已凍結**、不再更新，只作歷史紀錄參考。
+- 詳見 `docs/README.md`。
 
-**規則**：如果使用者要求修改行程或餐廳資訊：
-1. 先改 `docs/` 下的 markdown（SSOT）
-2. 再同步更新 `src/data.js`（網站會用到）
-3. 不要只改其中一邊 — 會漂移
+**規則**：使用者要求修改行程或餐廳資訊：
+1. 直接改 `src/data.js`
+2. **不要**回頭改 `docs/references/` 下的 markdown（會製造漂移）
+3. 跑 `npm run test:data && npm run test:render` 確認沒壞
 
 ## 網站架構（`src/`）
 
@@ -28,7 +28,8 @@
 ### 資料流
 
 ```
-docs/*.md  →  人工同步  →  src/data.js  →  window.TRIP_DATA  →  app.js 渲染
+src/data.js  →  window.TRIP_DATA  →  app.js 渲染
+(docs/references/*.md 是凍結的原始研究，不進資料流)
 ```
 
 `data.js` 裡的主要常量：
@@ -64,7 +65,8 @@ function mapsUrl(name, address) {
 
 - 不要引入 React / Vue / 任何 build 工具。保持 vanilla、零依賴、GitHub Pages 直出。
 - 不要加 CDN 連結（Tailwind、字體 CDN 等） — 離線可用是重點。
-- 不要改 `docs/*.md` 的標題結構 — 使用者可能有其他工具會讀。
+- **不要修改 `docs/references/*.md`** — 已凍結，只讀。要改資料一律 `src/data.js`。
+- 不要寫 markdown → JS 的 parser / build pipeline — 評估過不划算（見 `docs/README.md`）。
 - 不要嘗試爬 Google Maps 真實 place URL — 用 search URL 就好，理由見上。
 
 ## 本機預覽
